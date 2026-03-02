@@ -32,10 +32,16 @@
                 @yield('main-content')
                 @include('admin.components.footer')
             </div>
-
         </div>
     </div>
-    </div>
+
+    {{-- <div id="app" class="d-flex">
+        @include('admin.components.sidebar')
+        <div id="main" class="flex-grow-1 d-flex flex-column">
+            @yield('main-content')
+            @include('admin.components.footer')
+        </div>
+    </div> --}}
 
     <script src="admin-assets/vendors/perfect-scrollbar/perfect-scrollbar.min.js"></script>
     <script src="admin-assets/js/bootstrap.bundle.min.js"></script>
@@ -70,6 +76,42 @@
     <script>
         $(document).ready(function() {
 
+            $.fn.dataTable.ext.search.push(function(settings, data) {
+                if (settings.nTable.id !== 'table1') return true;
+
+
+                const bidang = $('#filterBidang').val();
+                const bulan = $('#filterbulan').val();
+                const tahun = $('#filterTahun').val();
+
+
+                const tanggalText = data[5]; // Tanggal Kunjungan
+                const unit = data[6]; // Bidang / Unit
+
+
+                // Filter Bidang
+                if (bidang && unit !== bidang) return false;
+
+
+                // Filter Bulan & Tahun
+                if (bulan || tahun) {
+                    if (!tanggalText) return false;
+
+
+                    // contoh: "6 Februari 2026"
+                    const parts = tanggalText.split(' ');
+                    const rowBulan = parts[1];
+                    const rowTahun = parts[2];
+
+
+                    if (bulan && rowBulan !== bulan) return false;
+                    if (tahun && rowTahun !== tahun) return false;
+                }
+
+
+                return true;
+            });
+
             var table = $('#table1').DataTable({
                 dom: "<'row mb-3'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6 text-end'f>>" +
                     // entries + search
@@ -77,6 +119,13 @@
                     "<'row mt-3'<'col-sm-12 col-md-6'i><'col-sm-12 col-md-6 d-flex justify-content-end'p>>",
                 responsive: true, // <-- ini
                 // scrollX: true,
+
+                initComplete: function() {
+                    $('#table1')
+                        .removeClass('d-none')
+                        .addClass('dt-ready');
+                },
+
                 buttons: [{
                     extend: 'excelHtml5',
                     text: '<i class="bi bi-file-earmark-excel me-1"></i> Export Excel', // icon Bootstrap
@@ -86,7 +135,7 @@
                         $(node).removeClass('dt-button'); // hapus style default
                     },
                     exportOptions: {
-                        columns: [0, 1, 2, 3, 4, 5, 6, 7, 8,9,10,11],
+                        columns: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
                         format: {
                             body: function(data, row, column, node) {
 
@@ -95,15 +144,14 @@
                                     return row + 1;
                                 }
 
-                                // 🔥 KOLOM FOTO (index 6)
+                                // KOLOM FOTO (index 6)
                                 if (column === 10) {
                                     return $(node).data('export') ?? '';
                                 }
 
-                                 if (column === 11) {
+                                if (column === 11) {
                                     return $(node).data('export') ?? '';
                                 }
-
 
                                 return data;
                             }
@@ -112,11 +160,11 @@
                 }],
 
                 columnDefs: [{
-                        targets: [2,3,4,9,10,11],
+                        targets: [2, 3, 4, 7, 8, 9],
                         visible: false
                     },
                     {
-                        targets: [0, 12],
+                        targets: [0, 10],
                         orderable: false,
                         className: 'text-center'
                     }
@@ -157,30 +205,33 @@
             //     }).draw();
             // });
 
+            // Trigger ulang filter (berkesinambungan)
+            $('#filterBidang, #filterbulan, #filterTahun').on('change', function() {
+                table.draw();
+            });
+
+
             // Event tombol export manual
             $('#exportExcel').on('click', function() {
                 table.button('.buttons-excel').trigger(); // trigger tombol excel default
             });
 
-            // FILTER BIDANG
-            $('#filterBidang').on('change', function() {
-                table.column(4).search(this.value).draw();
-            });
+            // // FILTER BIDANG
+            // $('#filterBidang').on('change', function() {
+            //     table.column(6).search(this.value).draw();
+            // });
 
-            // FILTER Bulan
-            $('#filterbulan').on('change', function() {
-                table.column(3).search(this.value).draw();
-            });
+            // // FILTER Bulan
+            // $('#filterbulan').on('change', function() {
+            //     table.column(5).search(this.value).draw();
+            // });
 
-            // FILTER Bulan
-            $('#filtertahun').on('change', function() {
-                table.column(3).search(this.value).draw();
-            });
+            // // FILTER Bulan
+            // $('#filterTahun').on('change', function() {
+            //     table.column(5).search(this.value).draw();
+            // });
 
         });
-
-
-
 
         $(document).ready(function() {
 
@@ -254,7 +305,14 @@
     <style>
         #table1 {
             font-size: 12px;
+            opacity: 0;
+            transition: opacity .2s ease-in;
         }
+
+        #table1.dt-ready {
+            opacity: 1;
+        }
+
 
         #table1 th,
         #table1 td {

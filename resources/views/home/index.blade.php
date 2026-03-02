@@ -6,7 +6,7 @@
         <!-- Hero Section -->
         <section id="hero" class="hero section dark-background">
 
-            <img src="home-assets/img/Home.jpg" alt="" data-aos="fade-in">
+            <img src="home-assets/img/bnnp.png" alt="" data-aos="fade-in">
 
             <div class="container d-flex flex-column align-items-start">
                 <h2 data-aos="fade-up" data-aos-delay="100">SELAMAT DATANG DI SISTEM E-TAMU</h2>
@@ -95,7 +95,7 @@
                                 </p>
                             </div>
                             <div class="col-lg-6 order-1 order-lg-2 text-center">
-                                <img src="home-assets/img/working-1.jpg" alt="" class="img-fluid">
+                                <img src="home-assets/img/etamu2.png" alt="" class="img-fluid">
                             </div>
                         </div>
                     </div><!-- End Tab Content Item -->

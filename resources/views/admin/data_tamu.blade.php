@@ -26,7 +26,7 @@
             <section class="section">
                 <div class="card">
                     <div class="card-header">
-                        List Data Kunjungan BNNP Sultra
+                        Daftar Data Kunjungan BNNP Sultra
                     </div>
 
 
@@ -53,7 +53,7 @@
                                     <select id="filterBidang" class="form-select form-select-sm">
                                         <option value="">--Pilih Bidang Unit--</option>
                                         @foreach ($units as $unit)
-                                            <option value=" {{ $unit->nama_unit }}">
+                                            <option value="{{ $unit->nama_unit }}">
                                                 {{ $unit->nama_unit }}
                                             </option>
                                         @endforeach
@@ -95,69 +95,69 @@
                                 </div>
                             </div>
                         </div>
-                        <table class="table table-striped table-sm small" id="table1">
-                            <thead>
-                                <tr>
-                                    <th data-sortable="false">No</th>
-                                    <th>Nama Pengunjung</th>
-                                    <th class="d-none">No Telepon</th>
-                                    <th class="d-none">Email</th>
-                                    <th class="d-none">Alamat</th>
-                                    <th>Asal Instansi</th>
-                                    <th>Tanggal Kunjungan</th>
-                                    <th>Unit Tujuan</th>
-                                    <th>Jumlah Tamu</th>
-                                    <th class="d-none">Tujuan Kunjungan</th>
-                                    <th class="d-none">Foto Pengunjung</th>
-                                    <th class="d-none">Tanda Tangan</th>
-                                    <th class="text-center" data-sortable="false">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse ($kunjungans as $item)
+                        <div class="table-responsive">
+                            <table class="table table-striped d-none table-sm small" id="table1">
+                                <thead>
                                     <tr>
-                                        <td></td>
-                                        <td>{{ $item->nama_pengunjung }}</td>
-                                        <td class="d-none">{{ $item->nomor_telepon }}</td>
-                                        <td class="d-none">{{ $item->email }}</td>
-                                        <td class="d-none">{{ $item->alamat }}</td>
-                                        <td>{{ $item->instansi_asal }}</td>
-                                        <td>{{ \Carbon\Carbon::parse($item->tanggal_kunjungan)->locale('id')->isoFormat('D MMMM Y') }}
-                                        </td>
-
-                                        <td>
-                                            {{ $item->unit->nama_unit ?? '-' }}
-                                        </td>
-                                        <td class="text-center">{{ $item->jumlah_tamu }}</td>
-                                        <td class="d-none">{{ $item->tujuan_kunjungan }}</td>
-                                        <td class="d-none" data-export="{{ asset('storage/' . $item->swafoto) }}">
-                                        </td>
-                                        <td class="d-none" data-export="{{ asset('storage/' . $item->signature) }}">
-                                        </td>
-
-                                        <td class="d-flex justify-content-center gap-2">
-                                            <span class="badge bg-primary fs-6 px-2 py-2" role="button"
-                                                data-bs-toggle="modal" data-bs-target="#detailModal{{ $item->id }}"
-                                                title="Lihat Detail">
-                                                <i class="bi bi-eye"></i>
-                                            </span>
-
-                                            <span class="badge bg-danger fs-6 px-2 py-2" role="button"
-                                                data-bs-toggle="modal" data-bs-target="#hapusModal{{ $item->id }}"
-                                                title="Hapus Data">
-                                                <i class="bi bi-trash"></i>
-                                            </span>
-                                        </td>
+                                        <th data-sortable="false">No</th>
+                                        <th>Nama Pengunjung</th>
+                                        <th class="d-none">No Telepon</th>
+                                        <th class="d-none">Alamat</th>
+                                        <th>Asal Instansi</th>
+                                        <th>Tanggal Kunjungan</th>
+                                        <th>Unit Tujuan</th>
+                                        {{-- <th>Jumlah Tamu</th> --}}
+                                        <th class="d-none">Tujuan Kunjungan</th>
+                                        <th class="d-none">Foto Pengunjung</th>
+                                        <th class="d-none">Tanda Tangan</th>
+                                        <th class="text-center" data-sortable="false">Aksi</th>
                                     </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="9" class="text-center text-muted">
-                                            Belum ada data kunjungan
-                                        </td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    @forelse ($kunjungans as $item)
+                                        <tr>
+                                            <td></td>
+                                            <td>{{ $item->nama_pengunjung }}</td>
+                                            <td class="d-none">{{ $item->nomor_telepon }}</td>
+                                            <td class="d-none">{{ $item->alamat }}</td>
+                                            <td>{{ $item->instansi_asal }}</td>
+                                            <td>{{ \Carbon\Carbon::parse($item->tanggal_kunjungan)->locale('id')->isoFormat('D MMMM Y') }}
+                                            </td>
+
+                                            <td>
+                                                {{ $item->unit->nama_unit ?? '-' }}
+                                            </td>
+                                            {{-- <td class="text-center">{{ $item->jumlah_tamu }}</td> --}}
+                                            <td class="d-none">{{ $item->tujuan_kunjungan }}</td>
+                                            <td class="d-none" data-export="{{ asset('storage/' . $item->swafoto) }}">
+                                            </td>
+                                            <td class="d-none" data-export="{{ asset('storage/' . $item->signature) }}">
+                                            </td>
+
+                                            <td class="d-flex justify-content-center gap-2">
+                                                <span class="badge bg-primary fs-6 px-2 py-2" role="button"
+                                                    data-bs-toggle="modal" data-bs-target="#detailModal{{ $item->id }}"
+                                                    title="Lihat Detail">
+                                                    <i class="bi bi-eye"></i>
+                                                </span>
+
+                                                <span class="badge bg-danger fs-6 px-2 py-2" role="button"
+                                                    data-bs-toggle="modal" data-bs-target="#hapusModal{{ $item->id }}"
+                                                    title="Hapus Data">
+                                                    <i class="bi bi-trash"></i>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="9" class="text-center text-muted">
+                                                Belum ada data kunjungan
+                                            </td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
                         @foreach ($kunjungans as $item)
                             <div class="modal fade" id="detailModal{{ $item->id }}" tabindex="-1">
                                 <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
@@ -175,16 +175,13 @@
 
                                         {{-- BODY --}}
                                         <div class="modal-body">
-                                            <div class="row g-1">
-
-                                                {{-- FOTO --}}
+                                            <div class="row g-3">
                                                 <div class="col-md-4 d-flex">
                                                     <div class="card border-0 shadow-sm w-100 d-flex flex-column">
                                                         <div class="card-header bg-light fw-semibold text-center py-2">
                                                             Data Pengunjung
                                                         </div>
-                                                        <div
-                                                            class="card-body d-flex flex-column justify-content-center align-items-center text-center p-2">
+                                                        <div class="card-body d-flex flex-column text-center p-2">
                                                             <img src="{{ $item->swafoto ? asset('storage/' . $item->swafoto) : asset('storage/swafoto/foto_1766039957_eKo44ryg.jpg/') }}"
                                                                 class="img-fluid rounded mb-2"
                                                                 style="max-height:220%; object-fit: contain;">
@@ -200,13 +197,12 @@
                                                     </div>
                                                 </div>
 
-                                                {{-- DETAIL --}}
                                                 <div class="col-md-8 d-flex">
                                                     <div class="card border-0 shadow-sm w-100">
                                                         <div class="card-header text-center bg-light fw-semibold py-2">
                                                             Detail Kunjungan
                                                         </div>
-                                                        <div class="card-body p-0">
+                                                        <div class="card-body p-0 mb-2">
                                                             <table class="table table-sm mb-0 lh-sm">
                                                                 <tr>
                                                                     <th style="width:35%">Unit Tujuan
@@ -231,42 +227,28 @@
                                                                         {{ \Carbon\Carbon::parse($item->tanggal_kunjungan)->isoFormat('D MMMM Y') }}
                                                                     </td>
                                                                 </tr>
+                                                                <tr>
+                                                                    <th>No HP</th>
+                                                                    <td>{{ $item->nomor_telepon }}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <th>Tanda Tangan</th>
+                                                                    <td>
+                                                                        @if ($item->signature)
+                                                                            <img src="{{ $item->signature ? asset('storage/' . $item->signature) : asset('storage/signature/default.png/') }}"
+                                                                                class="signature-img">
+                                                                        @else
+                                                                            <span class="text-muted">-</span>
+                                                                        @endif
+                                                                    </td>
+                                                                </tr>
                                                             </table>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
 
-                                            {{-- KONTAK & TTD --}}
-                                            <div class="row g-3 mt-0">
-                                                <div class="col-md-6">
-                                                    <div class="card border-0 shadow-sm">
-                                                        <div class="card-header bg-light text-center fw-bold py-1">
-                                                            Kontak
-                                                        </div>
-                                                        <div class="card-body py-2 lh-sm" style="height:90px; overflow:auto;">
-                                                            <div><strong>No HP:</strong>
-                                                                {{ $item->nomor_telepon }}</div>
-                                                            <div><strong>Email:</strong> {{ $item->email }}
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
 
-                                                <div class="col-md-6">
-                                                    <div class="card border-0 shadow-sm text-center">
-                                                        <div class="card-header bg-light fw-bold py-1">
-                                                            Tanda Tangan
-                                                        </div>
-                                                        <div class="card-body py-2"  style="height:90px; overflow:auto;">
-                                                            <img src="{{ $item->signature
-                                                                ? asset('storage/' . $item->signature)
-                                                                : asset('storage/signature/ttd_1766033127_8hD4oLYg.png/') }}"
-                                                                class="img-fluid">
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
                                         </div>
 
                                         {{-- FOOTER --}}
@@ -321,3 +303,14 @@
             </section>
         </div>
     @endsection
+
+    <style>
+        .signature-img {
+            max-width: 180px;
+            max-height: 200px;
+            object-fit: contain;
+            border: 1px dashed #dee2e6;
+            border-radius: 6px;
+            background: #fff;
+        }
+    </style>

@@ -15,17 +15,16 @@ class data_kunjunganFactory extends Factory
             'nama_pengunjung'   => $this->faker->name(),
             'unit_id'           => $this->faker->numberBetween(1, 4), // sesuaikan dengan data unit
             'nomor_telepon'     => $this->faker->phoneNumber(),
-            'email'             => $this->faker->safeEmail(),
             'alamat'            => $this->faker->address(),
             'jumlah_tamu'       => $this->faker->numberBetween(1, 10),
             'instansi_asal'     => $this->faker->company(),
             'tanggal_kunjungan' => $this->faker
-    ->dateTimeBetween('2025-01-01', '2025-12-31')
-    ->format('Y-m-d'),
+            ->dateTimeBetween('2025-01-01', '2025-12-31')
+            ->format('Y-m-d'),
 
             'tujuan_kunjungan'  => $this->faker->sentence(10),
-            'swafoto'           => 'swafoto_dummy.jpg',
-            'signature'         => 'signature_dummy.png',
+            'swafoto'           => '',
+            'signature'         => '',
             'created_at'        => now(),
             'updated_at'        => now(),
         ];

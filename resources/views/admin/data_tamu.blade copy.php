@@ -28,7 +28,7 @@
             <section class="section">
                 <div class="card">
                     <div class="card-header">
-                        List Data Kunjungan BNNP Sultra
+                        Daftar Data Kunjungan BNNP Sultra
                     </div>
 
 

@@ -12,7 +12,16 @@ class DashboardController extends Controller
 
     public function index(Request $request)
     {
-        $tahun = $request->tahun ?? now()->year;
+
+
+        // $tahun = $request->tahun ?? now()->year;
+        $tahun = $request->tahun;
+        if (!$tahun) {
+            $tahun = data_kunjungan::max(
+                \DB::raw('YEAR(tanggal_kunjungan)')
+            ) ?? now()->year;
+        }
+
 
         $bulanSekarang = now()->month;
         $tahunSekarang = now()->year;
@@ -46,7 +55,30 @@ class DashboardController extends Controller
             ->orderBy('tahun', 'desc')
             ->pluck('tahun');
 
+        // $tahunList = data_kunjungan::selectRaw('YEAR(tanggal_kunjungan) as tahun')
+        //     ->distinct()
+        //     ->orderBy('tahun', 'desc')
+        //     ->pluck('tahun');
 
+        if (!$tahunList->contains(now()->year)) {
+            $tahunList->push(now()->year);
+        }
+
+        $tahunList = $tahunList->sortDesc()->values();
+        $tahunList = data_kunjungan::selectRaw('YEAR(tanggal_kunjungan) as tahun')
+            ->distinct()
+            ->orderBy('tahun', 'desc')
+            ->pluck('tahun');
+
+        if (!$tahunList->contains(now()->year)) {
+            $tahunList->push(now()->year);
+        }
+
+        $tahunList = $tahunList->sortDesc()->values();
+
+
+
+        // dd($tahun, $kunjungan, $data);
         return view('admin.index', compact(
             'kunjunganBulanIni',
             'totalPengunjung',

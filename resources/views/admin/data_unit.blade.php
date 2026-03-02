@@ -30,7 +30,7 @@
                     <div class="card-header">
                         <div class="row">
                             <div class="col-md-8">
-                                List Data Unit Kerja BNNP Sultra
+                                Daftar Data Unit Kerja BNNP Sultra
                             </div>
                             <div class="col-md-4 text-end px-3">
                                 <button type="button" class="btn btn-primary" data-bs-toggle="modal"

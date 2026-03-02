@@ -36,10 +36,10 @@
                   <!-- Kiri: Copyright -->
                   <div class="col-md-6 text-center text-md-start">
                       <p class="mb-0">
-                          © E-Tamu BNNP Sultra
+                          © 2026 BNNP Sultra
                           <span class="mx-2">|</span>
-                          Designed by
-                          <a href="https://www.instagram.com/muhakbarasad/" target="_blank">anak alay</a>
+                          Dikembangkan oleh
+                          <a href="#" class="fw-semibold text-decoration-none">Tim MagangHub Kemnaker</a>
                       </p>
                   </div>
 

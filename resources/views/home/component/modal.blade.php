@@ -30,15 +30,10 @@
                 </div>
             </div>
             <div class="row gy-3 mb-3">
-                <div class="col-md-6">
+                <div class="col-md-12">
                     <label class="fw-bold mb-1">Instansi / Asal</label>
                     <input name="instansi_asal" type="text" class="form-control fw-light"
-                        placeholder="Umum / Nama Kantor / Sekolah" required>
-                </div>
-                <div class="col-md-6">
-                    <label class="fw-bold mb-1">Email</label>
-                    <input name="email" type="email" class="form-control fw-light" placeholder="Masukan Email Anda"
-                        required>
+                        placeholder="Masyarakat Umum / Nama Kantor" required>
                 </div>
             </div>
             <div class="col-md-12 mb-3">
@@ -112,15 +107,6 @@
                     <div class="camera-box">
                         <video id="camera" autoplay playsinline></video>
                     </div>
-                    {{-- <div class="toast-container position-fixed bottom-0 end-0 p-3">
-                        <div id="photoToast" class="toast">
-                            <div class="toast-body">
-                                📸 Foto berhasil diambil
-                            </div>
-                        </div>
-                    </div> --}}
-
-
 
                     <!-- WRAPPER TOMBOL -->
                     <div class="d-flex gap-2 mt-2">
@@ -147,9 +133,19 @@
                     </div>
 
                     <canvas id="snapshot" class="d-none"></canvas>
-                    <input type="hidden" name="foto_base64" id="foto_base64">
+                    <input type="hidden" name="foto_final" id="foto_final">
                 </div>
             </div>
+
+            {{-- UNTUK INPUT FOTO --}}
+            <div class="mt-3">
+                <label class="fw-bold mb-1 d-block">Upload Foto (opsional)</label>
+                <input type="file" class="form-control" id="foto_upload" accept="image/*">
+                <small class="text-muted">
+                    Bisa upload foto jika kamera tidak tersedia
+                </small>
+            </div>
+
 
             <div class="mt-4">
                 <label class="fw-bold mb-1 d-block">Tanda Tangan</label>
@@ -230,7 +226,8 @@
     #photoPreview {
         max-width: 100%;
         border-radius: 10px;
-        margin-top: 10px;
+        object-fit: contain;
+        background: #fff
     }
 
     /* untuk spinner */
@@ -375,20 +372,23 @@
         ctx.scale(-1, 1);
         ctx.drawImage(video, 0, 0);
 
-        const data = canvas.toDataURL('image/jpeg');
+        const data = canvas.toDataURL('image/jpeg', 0.8);
 
-        document.getElementById('foto_base64').value = data;
+        document.getElementById('foto_final').value = data;
+        document.getElementById('foto_upload').value = '';
+
         preview.src = data;
         preview.classList.remove('d-none');
 
-        // alert('📸 Foto berhasil diambil');
         showToast("Foto berhasil diambil", "success");
     }
 
     function deletePhoto() {
         preview.src = '';
         preview.classList.add('d-none');
-        document.getElementById('foto_base64').value = '';
+
+        document.getElementById('foto_final').value = '';
+        document.getElementById('foto_upload').value = '';
     }
 </script>
 
@@ -417,29 +417,44 @@
     // UNTUK SUBMIT
     document.getElementById('multiStepForm').addEventListener('submit', function(e) {
 
-        // ⛔ VALIDASI TANDA TANGAN
-        if (signaturePad.isEmpty()) {
-            showToast("Tanda tangan wajib diisi", "error");
+        const foto = document.getElementById('foto_final').value;
+
+        if (!foto) {
+            showToast("Ambil foto atau upload foto", "error");
             e.preventDefault();
             return;
         }
 
-        // ⛔ VALIDASI FOTO
-        if (!document.getElementById('foto_base64').value) {
-            showToast("Foto wajib diambil", "error");
-            e.preventDefault();
-            return;
+        // tanda tangan opsional
+        if (!signaturePad.isEmpty()) {
+            document.getElementById('signature').value =
+                signaturePad.toDataURL('image/png');
+        } else {
+            document.getElementById('signature').value = '';
         }
 
-        // simpan tanda tangan
-        document.getElementById('signature').value =
-            signaturePad.toDataURL('image/png');
-
-        // ✅ BARU DISABLE TOMBOL
         const btn = this.querySelector('button[type="submit"]');
         btn.disabled = true;
         btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Menyimpan...';
+    });
 
+    // upload → base64
+    document.getElementById('foto_upload').addEventListener('change', function() {
+        const file = this.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            document.getElementById('foto_final').value = e.target.result;
+
+            // tampilkan preview
+            const preview = document.getElementById('photoPreview');
+            preview.src = e.target.result;
+            preview.classList.remove('d-none');
+
+            showToast("Foto berhasil diupload", "success");
+        };
+        reader.readAsDataURL(file);
     });
 </script>
 

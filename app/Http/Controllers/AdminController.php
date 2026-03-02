@@ -16,7 +16,35 @@ class AdminController extends Controller
 {
     public function login()
     {
-        return view('admin-riki.login');
+        if (auth()->check()) {
+            return redirect()->route('dashboard');
+        }
+
+        return view('admin.login');
+    }
+
+    public function login_store(Request $request)
+    {
+        $request->validate([
+            'username' => 'required',
+            'password' => 'required',
+        ]);
+
+        $user = User::where('name', $request->username)->first();
+
+        if (!$user || !Hash::check($request->password, $user->password)) {
+            // return back()->withErrors([
+            //     'name' => 'Username atau password salah'
+            // ]);
+            return back()->withErrors([
+                'login' => 'Username atau password salah'
+            ])->withInput();
+        }
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect()->route('dashboard');
     }
 
     public function data_tamu(): View
@@ -38,7 +66,6 @@ class AdminController extends Controller
 
         return view('admin.data_tamu', compact('kunjungans', 'tahunList', 'units'));
     }
-
 
 
     public function logout(Request $request)
@@ -70,35 +97,8 @@ class AdminController extends Controller
         return redirect()->back()->with('success', 'Data kunjungan berhasil dihapus');
     }
 
-    public function login_store(Request $request)
-    {
-        $request->validate([
-            'username' => 'required',
-            'password' => 'required',
-        ]);
-
-        $user = User::where('name', $request->username)->first();
-
-        if (!$user || !Hash::check($request->password, $user->password)) {
-            return back()->withErrors([
-                'name' => 'Username atau password salah'
-            ]);
-        }
-
-        Auth::login($user);
-
-        $request->session()->regenerate();
-
-        return redirect()->route('dashboard');
-    }
-
     public function dashboard()
     {
         return view('admin.index');
-    }
-
-    public function kunjungan()
-    {
-        return view('admin-riki.daftar_kunjungan');
     }
 }

@@ -39,24 +39,26 @@
                 'unit_id' => 'required',
                 'instansi_asal' => 'required',
                 'nomor_telepon' => 'required',
-                'email' => 'required',
-                'jumlah_tamu' => 'required',
-                'tanggal_kunjungan' => 'required',
+                // 'email' => 'nullable|email',
+                'jumlah_tamu' => 'required|numeric',
+                'tanggal_kunjungan' => 'required|date',
                 'tujuan_kunjungan' => 'required',
                 'alamat' => 'required',
-                'foto_base64' => 'required',
-                'signature'   => 'required',
+                'foto_final' => 'required',
+                'signature'   => 'nullable',
             ]);
 
             $fotoPath = null;
 
-            if ($request->foto_base64) {
-                $foto = $request->foto_base64;
+            if ($request->foto_final) {
+                $foto = $request->foto_final;
                 // hapus header base64
                 $foto = preg_replace('/^data:image\/\w+;base64,/', '', $foto);
                 $foto = base64_decode($foto);
+
                 $fileName = 'foto_' . time() . '_' . Str::random(8) . '.jpg';
                 Storage::disk('public')->put('swafoto/' . $fileName, $foto);
+                
                 $fotoPath = 'swafoto/' . $fileName;
             }
 
@@ -79,7 +81,7 @@
                 'tanggal_kunjungan' => $request->tanggal_kunjungan,
                 'nomor_telepon' => $request->nomor_telepon,
                 'jumlah_tamu' => $request->jumlah_tamu,
-                'email' => ucfirst($request->email),
+                // 'email' => ucfirst($request->email),
                 'alamat' => ucfirst($request->alamat),
                 'tujuan_kunjungan' => ucfirst($request->tujuan_kunjungan),
                 'swafoto'      => $fotoPath,

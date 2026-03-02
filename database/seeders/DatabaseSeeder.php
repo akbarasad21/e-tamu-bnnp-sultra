@@ -42,9 +42,9 @@ class DatabaseSeeder extends Seeder
 
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'riki@gmail.com',
-            'password' => '12345678',
+            'name' => 'Admin',
+            'email' => 'bnnsultra@gmail.com',
+            'password' => 'Warondrugs!',
         ]);
 
 
@@ -62,6 +62,6 @@ class DatabaseSeeder extends Seeder
             
         ]);
 
-        data_kunjungan::factory()->count(500)->create();
+        data_kunjungan::factory()->count(200)->create();
     }
 }

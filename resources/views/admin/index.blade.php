@@ -6,7 +6,6 @@
                 <i class="bi bi-justify fs-3"></i>
             </a>
         </header>
-
         <div class="page-heading">
             <div class="page-title">
                 <div class="row">
@@ -17,7 +16,7 @@
                     <div class="col-12 col-md-6 order-md-2 order-first">
                         <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+                                <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
                             </ol>
                         </nav>
                     </div>
@@ -87,7 +86,7 @@
                 <!-- ROW CHART -->
                 <div class="row mt-0">
                     <div class="col-12">
-                        <div class="card">
+                        <div class="card m-0">
                             <div class="card-header">
                                 <h4>Trafik Kunjungan</h4>
                             </div>
@@ -112,96 +111,77 @@
                                         </div>
                                     </div>
                                 </form>
-
-                                {{-- <div class="row align-items-center mb-2">
-                                    <div class="col-auto">
-                                        <label class="form-label fw-semibold mb-0">Pilih Tahun</label>
-                                    </div>
-
-                                    <div class="col-md-3 col-6">
-                                        <select name="tahun" class="form-select"
-                                            onchange="document.getElementById('filterTahunForm').submit()">
-
-                                            @foreach ($tahunList as $y)
-                                                <option value="{{ $y }}" {{ $tahun == $y ? 'selected' : '' }}>
-                                                    {{ $y }}
-                                                </option>
-                                            @endforeach
-
-                                        </select>
-                                    </div>
-                                </div> --}}
                                 <div id="chart-profile-visit"></div>
                             </div>
                         </div>
                     </div>
                 </div>
-          
+
             </section>
         </div>
- 
 
-    <style>
-        .card {
-            transition: transform .2s ease, box-shadow .2s ease;
-        }
 
-        .card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, .12);
-        }
-    </style>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-
-            const labels = @json($labels);
-            const data = @json($data);
-
-            console.log('LABELS:', labels);
-            console.log('DATA:', data);
-
-            const options = {
-                chart: {
-                    type: 'area',
-                    height: 300,
-                    toolbar: {
-                        show: false
-                    }
-                },
-                series: [{
-                    name: 'Jumlah Kunjungan',
-                    data: data
-                }],
-                xaxis: {
-                    categories: labels
-                },
-                stroke: {
-                    curve: 'smooth',
-                    width: 3
-                },
-                dataLabels: {
-                    enabled: false
-                },
-                colors: ['#0d6efd'],
-                fill: {
-                    type: 'gradient',
-                    gradient: {
-                        opacityFrom: 0.4,
-                        opacityTo: 0.1
-                    }
-                },
-                tooltip: {
-                    y: {
-                        formatter: val => val + ' kunjungan'
-                    }
-                }
-            };
-
-            const el = document.querySelector("#chart-profile-visit");
-            if (el) {
-                new ApexCharts(el, options).render();
+        <style>
+            .card {
+                transition: transform .2s ease, box-shadow .2s ease;
             }
-        });
-    </script>
-@endsection
+
+            .card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, .12);
+            }
+        </style>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+
+                const labels = @json($labels);
+                const data = @json($data);
+
+                console.log('LABELS:', labels);
+                console.log('DATA:', data);
+
+                const options = {
+                    chart: {
+                        type: 'area',
+                        height: 300,
+                        toolbar: {
+                            show: false
+                        }
+                    },
+                    series: [{
+                        name: 'Jumlah Kunjungan',
+                        data: data
+                    }],
+                    xaxis: {
+                        categories: labels
+                    },
+                    stroke: {
+                        curve: 'smooth',
+                        width: 3
+                    },
+                    dataLabels: {
+                        enabled: false
+                    },
+                    colors: ['#0d6efd'],
+                    fill: {
+                        type: 'gradient',
+                        gradient: {
+                            opacityFrom: 0.4,
+                            opacityTo: 0.1
+                        }
+                    },
+                    tooltip: {
+                        y: {
+                            formatter: val => val + ' kunjungan'
+                        }
+                    }
+                };
+
+                const el = document.querySelector("#chart-profile-visit");
+                if (el) {
+                    new ApexCharts(el, options).render();
+                }
+            });
+        </script>
+    @endsection
