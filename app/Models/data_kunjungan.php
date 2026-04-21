@@ -7,9 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class data_kunjungan extends Model
 {
-    
+
     use HasFactory;
     protected $guarded = ['id'];
+    protected $casts = [
+        'nama_tamu' => 'array',
+    ];
+
     // relasi ke tabel unit
     public function unit()
     {

@@ -21,8 +21,9 @@ return new class extends Migration
             $table->text('email');
             $table->text('alamat');
             $table->text('jumlah_tamu')->nullable();
+            $table->json('nama_tamu')->nullable();
             $table->string('instansi_asal')->nullable();
-            $table->date('tanggal_kunjungan')->nullable();
+            $table->datetime('tanggal_kunjungan')->nullable();
             $table->text('tujuan_kunjungan')->nullable();
             $table->string('swafoto')->nullable();
             $table->string('signature')->nullable();

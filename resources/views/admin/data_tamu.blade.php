@@ -46,7 +46,7 @@
                                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                             </div>
                         @endif
-                        <div class="container p-0 mb-3">
+                        <div class="container-fluid p-0 mb-3">
                             <h6>Filter Data Kunjungan</h6>
                             <div class="d-flex gap-2 flex-wrap">
                                 <div class="flex-grow-1" style="max-width: 350px;">
@@ -106,7 +106,7 @@
                                         <th>Asal Instansi</th>
                                         <th>Tanggal Kunjungan</th>
                                         <th>Unit Tujuan</th>
-                                        {{-- <th>Jumlah Tamu</th> --}}
+                                        <th class="d-none">Jumlah Tamu</th>
                                         <th class="d-none">Tujuan Kunjungan</th>
                                         <th class="d-none">Foto Pengunjung</th>
                                         <th class="d-none">Tanda Tangan</th>
@@ -127,7 +127,9 @@
                                             <td>
                                                 {{ $item->unit->nama_unit ?? '-' }}
                                             </td>
-                                            {{-- <td class="text-center">{{ $item->jumlah_tamu }}</td> --}}
+                                            <td class="d-none">
+                                                {{ implode(', ', array_map('trim', explode(',', $item->nama_tamu))) }}
+                                            </td>
                                             <td class="d-none">{{ $item->tujuan_kunjungan }}</td>
                                             <td class="d-none" data-export="{{ asset('storage/' . $item->swafoto) }}">
                                             </td>
@@ -164,12 +166,21 @@
                                     <div class="modal-content shadow-lg rounded-4">
 
                                         {{-- HEADER --}}
-                                        <div class="modal-header bg-primary">
-                                            <div>
-                                                <h5 class="modal-title fw-semibold mb-0 text-white">
-                                                    Detail Kunjungan Tamu
-                                                </h5>
+                                        <div class="modal-header bg-primary text-white">
+
+                                            <div class="d-flex align-items-center gap-3">
+                                                <img src="/home-assets/img/Logo_bnn.png" width="60">
+
+                                                <div class="lh-sm">
+                                                    <div class="fw-bold" style="font-size: 15px; letter-spacing: .3px;">
+                                                        BADAN NARKOTIKA NASIONAL PROVINSI SULAWESI TENGGARA
+                                                    </div>
+                                                    <div style="font-size: 13px; font-weight: 500;">
+                                                        Laporan Data Kunjungan Tamu
+                                                    </div>
+                                                </div>
                                             </div>
+
                                             <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                                         </div>
 
@@ -178,8 +189,9 @@
                                             <div class="row g-3">
                                                 <div class="col-md-4 d-flex">
                                                     <div class="card border-0 shadow-sm w-100 d-flex flex-column">
-                                                        <div class="card-header bg-light fw-semibold text-center py-2">
-                                                            Data Pengunjung
+                                                        <div
+                                                            class="card-header bg-light fw-bold text-center py-2 border-bottom">
+                                                            DATA PENGUNJUNG
                                                         </div>
                                                         <div class="card-body d-flex flex-column text-center p-2">
                                                             <img src="{{ $item->swafoto ? asset('storage/' . $item->swafoto) : asset('storage/swafoto/foto_1766039957_eKo44ryg.jpg/') }}"
@@ -199,8 +211,9 @@
 
                                                 <div class="col-md-8 d-flex">
                                                     <div class="card border-0 shadow-sm w-100">
-                                                        <div class="card-header text-center bg-light fw-semibold py-2">
-                                                            Detail Kunjungan
+                                                        <div
+                                                            class="card-header bg-light fw-bold text-center py-2 border-bottom">
+                                                            DETAIL KUNJUNGAN
                                                         </div>
                                                         <div class="card-body p-0 mb-2">
                                                             <table class="table table-sm mb-0 lh-sm">
@@ -219,12 +232,32 @@
                                                                 </tr>
                                                                 <tr>
                                                                     <th>Jumlah Tamu</th>
-                                                                    <td>{{ $item->jumlah_tamu }}</td>
+                                                                    <td>
+                                                                        <div class="fw-semibold">
+                                                                            {{ $item->jumlah_tamu }} orang
+                                                                        </div>
+
+                                                                        @if ($item->nama_tamu)
+                                                                            <div class="mt-2">
+                                                                                <small
+                                                                                    class="text-muted d-block mb-1">Daftar
+                                                                                    Tamu:</small>
+
+                                                                                <ol class="mb-0 ps-3">
+                                                                                    @foreach (explode(',', $item->nama_tamu) as $nama)
+                                                                                        <li>{{ trim($nama) }}</li>
+                                                                                    @endforeach
+                                                                                </ol>
+                                                                            </div>
+                                                                        @endif
+                                                                    </td>
                                                                 </tr>
+
                                                                 <tr>
                                                                     <th>Tanggal</th>
                                                                     <td>
-                                                                        {{ \Carbon\Carbon::parse($item->tanggal_kunjungan)->isoFormat('D MMMM Y') }}
+                                                                        {{ \Carbon\Carbon::parse($item->tanggal_kunjungan)->isoFormat('D MMMM Y, HH:mm') }}
+                                                                        WITA
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
@@ -248,21 +281,21 @@
                                                 </div>
                                             </div>
 
+                                            {{-- FOOTER --}}
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-success"
+                                                    onclick="downloadModalImage('{{ $item->id }}')">
+                                                    <i class="bi bi-image"></i> Download Gambar
+                                                </button>
+                                                <button class="btn btn-secondary px-4" data-bs-dismiss="modal">
+                                                    Tutup
+                                                </button>
+                                            </div>
 
                                         </div>
-
-                                        {{-- FOOTER --}}
-                                        <div class="modal-footer">
-                                            <button class="btn btn-secondary px-4" data-bs-dismiss="modal">
-                                                Tutup
-                                            </button>
-                                        </div>
-
                                     </div>
                                 </div>
                             </div>
-
-
 
                             {{-- Modal Hapus Data --}}
                             <div class="modal fade" id="hapusModal{{ $item->id }}" tabindex="-1"
@@ -304,7 +337,72 @@
         </div>
     @endsection
 
+    <script>
+        function downloadModalImage(id) {
+            const originalModal = document.querySelector('#detailModal' + id + ' .modal-content');
+
+            // 🔥 CLONE modal biar bebas dari bootstrap
+            const clone = originalModal.cloneNode(true);
+
+            // 🔥 WRAPPER SEMENTARA
+            const wrapper = document.createElement('div');
+            wrapper.style.position = 'fixed';
+            wrapper.style.top = '-9999px';
+            wrapper.style.left = '-9999px';
+            wrapper.style.background = '#fff';
+            wrapper.style.padding = '20px';
+            wrapper.style.width = '900px'; // biar konsisten lebar
+            wrapper.appendChild(clone);
+
+            document.body.appendChild(wrapper);
+
+            // 🔥 HAPUS SEMUA LIMIT SCROLL
+            clone.style.maxHeight = 'none';
+            clone.style.height = 'auto';
+            clone.style.overflow = 'visible';
+
+            clone.querySelectorAll('*').forEach(el => {
+                el.style.maxHeight = 'none';
+                el.style.overflow = 'visible';
+            });
+
+            // 🔥 HILANGKAN FOOTER
+            const footer = clone.querySelector('.modal-footer');
+            if (footer) footer.remove();
+
+            setTimeout(() => {
+                html2canvas(clone, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#ffffff',
+                    windowWidth: clone.scrollWidth,
+                    windowHeight: clone.scrollHeight
+                }).then(canvas => {
+
+                    const link = document.createElement('a');
+                    link.download = 'data-kunjungan-' + id + '.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+
+                    // 🔥 HAPUS CLONE
+                    document.body.removeChild(wrapper);
+                });
+            }, 500);
+        }
+    </script>
+
     <style>
+        .table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            border-bottom: 3px solid #e9ecef;
+        }
+
+        .table td {
+            font-weight: 500;
+            border-bottom: 3px solid #e9ecef;
+        }
+
         .signature-img {
             max-width: 180px;
             max-height: 200px;

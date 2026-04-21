@@ -53,20 +53,37 @@
             <h5 class="fw-bold mb-3">Masukan Data Keperluan Kunjungan</h5>
 
             <div class="row gy-3 mb-3">
-                <div class="col-md-6">
+                <div class="col-md-12">
                     <label class="fw-bold mb-1">Jumlah Tamu</label>
                     <input name="jumlah_tamu" type="number" class="form-control fw-light"
                         placeholder="Masukan Jumlah Tamu" required>
                 </div>
+            </div>
 
-                <div class="col-md-6">
-                    <label class="fw-bold mb-1">Tanggal Kunjungan</label>
-                    <input name="tanggal_kunjungan" type="date" class="form-control fw-light"
-                        placeholder="Pilih Tanggal Kunjungan" required>
+            <div class="row gy-3 mb-3">
+                <div class="col-md-12">
+                    <label class="fw-bold mb-1">Nama Tamu</label>
+                    <div id="guestNames"></div>
+                    <small class="text-muted">* Akan muncul otomatis sesuai jumlah tamu</small>
                 </div>
             </div>
+
+            {{-- <div class="col-md-12 mb-3">
+                <label class="fw-bold mb-1">Nama Tamu</label>
+
+                <div id="guestContainer"></div>
+
+                <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="addGuest()">
+                    + Tambah Nama Tamu
+                </button>
+
+                <small class="text-muted d-block mt-1">
+                    Isi nama tamu lain (tidak termasuk Anda sebagai penanggung jawab)
+                </small>
+            </div> --}}
+
             <div class="row mb-3">
-                <div class="col-md-12">
+                <div class="col-md-6">
                     <label class="fw-bold mb-1">Pilih Tujuan Bidang Kerja </label>
                     <select required name="unit_id" class="form-select @error('unit_id') is-invalid @enderror">
                         <option value="">--Pilih Tujuan Bidang Kerja--</option>
@@ -75,6 +92,12 @@
                                 {{ $data->nama_unit }}</option>
                         @endforeach
                     </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="fw-bold mb-1">Tanggal Kunjungan</label>
+                    <input name="tanggal_kunjungan" type="date" class="form-control fw-light"
+                        placeholder="Pilih Tanggal Kunjungan" required>
                 </div>
             </div>
 
@@ -136,16 +159,6 @@
                     <input type="hidden" name="foto_final" id="foto_final">
                 </div>
             </div>
-
-            {{-- UNTUK INPUT FOTO --}}
-            <div class="mt-3">
-                <label class="fw-bold mb-1 d-block">Upload Foto (opsional)</label>
-                <input type="file" class="form-control" id="foto_upload" accept="image/*">
-                <small class="text-muted">
-                    Bisa upload foto jika kamera tidak tersedia
-                </small>
-            </div>
-
 
             <div class="mt-4">
                 <label class="fw-bold mb-1 d-block">Tanda Tangan</label>
@@ -269,10 +282,55 @@
         setTimeout(() => {
             toast.style.animation = "slideOutRight .45s ease forwards";
             setTimeout(() => toast.remove(), 450);
-        }, 3200);
+        }, 3000);
     }
 </script>
 
+{{-- DATA TAMU --}}
+<script>
+    const jumlahTamuInput = document.querySelector('input[name="jumlah_tamu"]');
+    const guestContainer = document.getElementById('guestNames');
+    const namaPengunjungInput = document.querySelector('input[name="nama_pengunjung"]');
+
+    function renderGuestInputs() {
+        const total = parseInt(jumlahTamuInput.value) || 0;
+
+        guestContainer.innerHTML = '';
+
+        if (total <= 1) return;
+
+        const jumlahGuest = total;
+
+        for (let i = 1; i <= jumlahGuest; i++) {
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.name = 'nama_tamu[]';
+            input.className = 'form-control mb-2';
+            input.required = true;
+
+            if (i === 1) {
+                input.value = namaPengunjungInput.value;
+                input.readOnly = true;
+                input.placeholder = 'Penanggung Jawab';
+            } else {
+                input.placeholder = 'Nama Tamu ' + i;
+            }
+
+            guestContainer.appendChild(input);
+        }
+    }
+
+    // 🔥 trigger saat jumlah berubah
+    jumlahTamuInput.addEventListener('input', renderGuestInputs);
+
+    // 🔥 trigger saat nama berubah
+    namaPengunjungInput.addEventListener('input', () => {
+        const firstGuest = guestContainer.querySelector('input[name="nama_tamu[]"]');
+        if (firstGuest) {
+            firstGuest.value = namaPengunjungInput.value;
+        }
+    });
+</script>
 
 {{-- KAMERA DAN TTD --}}
 <script>
@@ -375,7 +433,6 @@
         const data = canvas.toDataURL('image/jpeg', 0.8);
 
         document.getElementById('foto_final').value = data;
-        document.getElementById('foto_upload').value = '';
 
         preview.src = data;
         preview.classList.remove('d-none');
@@ -388,7 +445,6 @@
         preview.classList.add('d-none');
 
         document.getElementById('foto_final').value = '';
-        document.getElementById('foto_upload').value = '';
     }
 </script>
 
@@ -420,43 +476,27 @@
         const foto = document.getElementById('foto_final').value;
 
         if (!foto) {
-            showToast("Ambil foto atau upload foto", "error");
+            showToast("Foto wajib diambil", "error");
             e.preventDefault();
             return;
         }
 
-        // tanda tangan opsional
-        if (!signaturePad.isEmpty()) {
-            document.getElementById('signature').value =
-                signaturePad.toDataURL('image/png');
-        } else {
-            document.getElementById('signature').value = '';
+        if (signaturePad.isEmpty()) {
+            showToast("Tanda tangan wajib diisi", "error");
+            e.preventDefault();
+            return;
         }
+
+        // ✅ SIMPAN TTD
+        document.getElementById('signature').value =
+            signaturePad.toDataURL('image/png');
 
         const btn = this.querySelector('button[type="submit"]');
         btn.disabled = true;
         btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Menyimpan...';
     });
-
-    // upload → base64
-    document.getElementById('foto_upload').addEventListener('change', function() {
-        const file = this.files[0];
-        if (!file) return;
-
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            document.getElementById('foto_final').value = e.target.result;
-
-            // tampilkan preview
-            const preview = document.getElementById('photoPreview');
-            preview.src = e.target.result;
-            preview.classList.remove('d-none');
-
-            showToast("Foto berhasil diupload", "success");
-        };
-        reader.readAsDataURL(file);
-    });
 </script>
+
 
 <script>
     function validateStep(stepIndex) {

@@ -26,6 +26,22 @@
         class="fixed inset-0 z-50 flex items-center justify-center 
            bg-[url('/home-assets/img/bnnp.png')] 
            bg-cover bg-center bg-no-repeat">
+        <!-- Tombol Home -->
+         <a href="{{ url('/') }}"
+   class="absolute top-5 right-5 z-50 
+          bg-white/70 hover:bg-blue-600 
+          backdrop-blur-md
+          group 
+          p-2.5 rounded-full 
+          shadow-md hover:shadow-lg
+          transition-all duration-300 
+          hover:scale-110"
+   title="Kembali ke Beranda">
+
+    <i data-lucide="home"
+       class="w-5 h-5 text-slate-700 group-hover:text-white transition"></i>
+</a>
+
 
         <div class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
         <div class="relative bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md border border-slate-100">
@@ -78,19 +94,6 @@
                         </button>
                     </div>
                 </div>
-
-                {{-- <div>
-                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">
-                        Password
-                    </label>
-                    <div class="relative">
-                        <i data-lucide="lock"
-                            class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
-
-                        <input type="password" name="password" class="input-bright w-full pl-10 pr-4 py-2.5 rounded-xl"
-                            placeholder="Masukkan password" required>
-                    </div>
-                </div> --}}
 
                 @if ($errors->any())
                     <div

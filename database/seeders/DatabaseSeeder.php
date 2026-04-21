@@ -22,22 +22,27 @@ class DatabaseSeeder extends Seeder
          // data seed kategori
         daftar_unit::create([
             'nama_unit' => 'Bidang Umum',
-            'nama_ketua' => 'Sitti Nur Haliza',
+            'nama_ketua' => ' ',
         ]);
 
         daftar_unit::create([
             'nama_unit' => 'Bidang Pencegahan dan Pemberdayaan Masyarakat',
-            'nama_ketua' => 'Ricky Ariansyah',
+            'nama_ketua' => ' ',
         ]);
 
         daftar_unit::create([
             'nama_unit' => 'Bidang Rehabilitasi',
-            'nama_ketua' => 'La Ode Arus Hidayat',
+            'nama_ketua' => ' ',
         ]);
 
         daftar_unit::create([
             'nama_unit' => 'Bidang Pemberantasan',
-            'nama_ketua' => 'Ardiansyah Latif',
+            'nama_ketua' => ' ',
+        ]);
+
+        daftar_unit::create([
+            'nama_unit' => 'Klinik Pratama',
+            'nama_ketua' => ' ',
         ]);
 
 
@@ -62,6 +67,6 @@ class DatabaseSeeder extends Seeder
             
         ]);
 
-        data_kunjungan::factory()->count(200)->create();
+        data_kunjungan::factory()->count(5)->create();
     }
 }

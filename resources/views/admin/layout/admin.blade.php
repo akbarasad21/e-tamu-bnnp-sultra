@@ -22,6 +22,9 @@
     <link rel="stylesheet" href="admin-assets/css/app.css">
     <link rel="shortcut icon" href="{{ asset('home-assets/img/Logo_bnn.png') }}" type="image/x-icon">
 
+
+
+
 </head>
 
 <body>
@@ -69,21 +72,20 @@
     <script src="https://cdn.datatables.net/buttons/2.3.5/js/dataTables.buttons.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.3.5/js/buttons.html5.min.js"></script>
     <script src="https://cdn.datatables.net/buttons/2.3.5/js/buttons.print.min.js"></script>
-
     <!-- Optional: JSZip untuk export Excel -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
+    {{-- Download modal --}}
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <script>
         $(document).ready(function() {
 
             $.fn.dataTable.ext.search.push(function(settings, data) {
                 if (settings.nTable.id !== 'table1') return true;
 
-
                 const bidang = $('#filterBidang').val();
                 const bulan = $('#filterbulan').val();
                 const tahun = $('#filterTahun').val();
-
 
                 const tanggalText = data[5]; // Tanggal Kunjungan
                 const unit = data[6]; // Bidang / Unit
@@ -92,11 +94,9 @@
                 // Filter Bidang
                 if (bidang && unit !== bidang) return false;
 
-
                 // Filter Bulan & Tahun
                 if (bulan || tahun) {
                     if (!tanggalText) return false;
-
 
                     // contoh: "6 Februari 2026"
                     const parts = tanggalText.split(' ');
@@ -135,7 +135,7 @@
                         $(node).removeClass('dt-button'); // hapus style default
                     },
                     exportOptions: {
-                        columns: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+                        columns: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
                         format: {
                             body: function(data, row, column, node) {
 
@@ -144,15 +144,10 @@
                                     return row + 1;
                                 }
 
-                                // KOLOM FOTO (index 6)
-                                if (column === 10) {
+                                // KOLOM FOTO (index 9) & TTD (index 10)
+                                if (column === 9 || column === 10) {
                                     return $(node).data('export') ?? '';
                                 }
-
-                                if (column === 11) {
-                                    return $(node).data('export') ?? '';
-                                }
-
                                 return data;
                             }
                         }
@@ -160,11 +155,11 @@
                 }],
 
                 columnDefs: [{
-                        targets: [2, 3, 4, 7, 8, 9],
+                        targets: [2, 3, 7, 8, 9, 10],
                         visible: false
                     },
                     {
-                        targets: [0, 10],
+                        targets: [0, 11],
                         orderable: false,
                         className: 'text-center'
                     }
@@ -180,31 +175,6 @@
                 });
             }).draw();
 
-            // $(document).ready(function() {
-
-            //     let table = $('#table1').DataTable({
-            //         columnDefs: [{
-            //             targets: 0,
-            //             searchable: false,
-            //             orderable: false
-            //         }],
-            //         order: [
-            //             [1, 'asc']
-            //         ]
-            //     });
-
-            //     table.on('order.dt search.dt', function() {
-            //         table.column(0, {
-            //             search: 'applied',
-            //             order: 'applied'
-            //         }).nodes().each(function(cell, i) {
-            //             let pageInfo = table.page.info();
-            //             cell.innerHTML = pageInfo.start + i + 1;
-
-            //         });
-            //     }).draw();
-            // });
-
             // Trigger ulang filter (berkesinambungan)
             $('#filterBidang, #filterbulan, #filterTahun').on('change', function() {
                 table.draw();
@@ -216,21 +186,6 @@
                 table.button('.buttons-excel').trigger(); // trigger tombol excel default
             });
 
-            // // FILTER BIDANG
-            // $('#filterBidang').on('change', function() {
-            //     table.column(6).search(this.value).draw();
-            // });
-
-            // // FILTER Bulan
-            // $('#filterbulan').on('change', function() {
-            //     table.column(5).search(this.value).draw();
-            // });
-
-            // // FILTER Bulan
-            // $('#filterTahun').on('change', function() {
-            //     table.column(5).search(this.value).draw();
-            // });
-
         });
 
         $(document).ready(function() {
@@ -240,27 +195,7 @@
                     // entries + search
                     "rt" + // table
                     "<'row mt-3'<'col-sm-12 col-md-6'i><'col-sm-12 col-md-6 d-flex justify-content-end'p>>",
-
-                // buttons: [
-                // {
-                // extend: 'excelHtml5',
-                // text: '<i class="bi bi-file-earmark-excel me-1"></i> Export Excel', // icon Bootstrap
-                // title: 'Data Kunjungan',
-                // className: 'btn btn-success btn-sm btn-export-top', // Bootstrap btn + ukuran
-                // init: function(api, node, config) {
-                // $(node).removeClass('dt-button'); // hapus style default
-                // },
-                // exportOptions: {
-                // columns: [0,1,2,3,4,5,6],
-                // format: {
-                // body: function (data, row, column, node) {
-                // if(column === 0) return row + 1;
-                // return data;
-                // }
-                // }
-                // }
-                // }
-                // ],
+                responsive: true, // <-- ini
 
                 columnDefs: [{
                     targets: [0],
